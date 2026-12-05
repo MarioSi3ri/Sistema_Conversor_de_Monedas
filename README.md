@@ -9,9 +9,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="Licencia MIT"></a>
 </p>
 
-<h2 align="center">Descripción</h2>
+## 📄 Descripción
 
-<p align="center">Aplicación de conversión de divisas desarrollada en <strong>Java</strong>. El proyecto conserva su versión interactiva de terminal y también incluye aplicaciones con interfaz gráfica para <strong>Windows</strong> y <strong>Android</strong>. Consulta tasas de cambio en línea y permite convertir seis divisas desde la consola o buscar entre más de 160 monedas en las aplicaciones gráficas.</p>
+Aplicación de conversión de divisas desarrollada en <strong>Java</strong>. El proyecto conserva su versión interactiva de terminal y también incluye aplicaciones con interfaz gráfica para <strong>Windows</strong> y <strong>Android</strong>. Consulta tasas de cambio en línea y permite convertir seis divisas desde la consola o buscar entre más de 160 monedas en las aplicaciones gráficas.
 
 El proyecto comenzó como parte del programa **ONE - Oracle Next Education**, en colaboración con **Alura LATAM y Oracle**.
 
@@ -102,9 +102,9 @@ Sistema_Conversor_de_Monedas/
 │   ├── src/main/org/si3ri/convert/
 │   │   ├── BackendCurrencyConverter.java   # Aplicación interactiva de terminal
 │   │   ├── exception/                      # Excepciones de consulta
-│   │   ├── model/                           # Modelos de monedas y tasas
-│   │   ├── service/                         # Consultas y servicios de cambio
-│   │   └── ui/                              # Aplicación de escritorio
+│   │   ├── model/                          # Modelos de monedas y tasas
+│   │   ├── service/                        # Consultas y servicios de cambio
+│   │   └── ui/                             # Aplicación de escritorio
 │   ├── src/main/resources/ui/              # Interfaces gráficas de escritorio
 │   └── src/main/test/                      # Pruebas existentes
 ├── android-app/
