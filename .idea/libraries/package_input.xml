@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="package-input">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/build/package-input/ConversorGlass.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/package-input/error_prone_annotations-2.36.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/package-input/gson-2.12.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
