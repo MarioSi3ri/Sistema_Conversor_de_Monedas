@@ -126,4 +126,6 @@ El código de este proyecto se distribuye bajo la **Licencia MIT**. Consulta el 
 
 ---
 
+<p align="center">
 ⭐ Si este proyecto te resulta útil, considera darle una estrella al repositorio.
+</p>
