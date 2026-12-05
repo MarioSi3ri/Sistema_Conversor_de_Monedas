@@ -1,57 +1,123 @@
 # 💱 Sistema Conversor de Monedas
 
-Aplicación multiplataforma para consultar tasas de cambio y convertir divisas. Incluye una versión de escritorio para Windows y una aplicación para Android, con interfaz clara u oscura, búsqueda de monedas y tasas actualizadas desde Internet.
+Aplicación de conversión de divisas desarrollada en **Java**. El proyecto conserva su versión interactiva de terminal y también incluye aplicaciones con interfaz gráfica para **Windows** y **Android**. Consulta tasas de cambio en línea y permite convertir seis divisas desde la consola o buscar entre más de 160 monedas en las aplicaciones gráficas.
 
-## 📦 Descargas
+El proyecto comenzó como parte del programa **ONE - Oracle Next Education**, en colaboración con **Alura LATAM y Oracle**.
 
-La versión publicada más reciente es **v2026.1.0**. Descarga el instalador correspondiente desde los recursos de la versión:
+## 📦 Descargar las aplicaciones gráficas
+
+La versión publicada más reciente es **v2026.1.0**. Los archivos ejecutables y las notas de versión están disponibles en [Releases](https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases/tag/v2026.1.0):
 
 - **Windows:** [Descargar ConversorGlass.exe](https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases/download/v2026.1.0/ConversorGlass.exe)
 - **Android:** [Descargar ConversorGlass.apk](https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases/download/v2026.1.0/ConversorGlass.apk)
-- [Ver esta versión y sus notas](https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases/tag/v2026.1.0) · [Ver todas las versiones](https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases)
+- [Ver todas las versiones](https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases)
 
-### Requisitos
+### Requisitos para las aplicaciones gráficas
 
-- **Windows:** Java 17 o superior. Se recomienda tener Microsoft Edge o Google Chrome instalado para abrir la aplicación como ventana de escritorio.
-- **Android:** Android 7.0 (API 24) o superior. Para instalar el APK descargado, permite la instalación desde esta fuente cuando Android lo solicite.
-- Se necesita conexión a Internet para consultar tasas actuales. Si no se puede conectar a las API, la aplicación puede recurrir a las tasas guardadas en caché.
+- **Windows:** Java 17 o superior. Microsoft Edge o Google Chrome es recomendado para abrir la aplicación como ventana de escritorio.
+- **Android:** Android 7.0 (API 24) o superior. Al instalar el APK, Android puede solicitar permiso para instalar aplicaciones desde esa fuente.
+- Se requiere conexión a Internet para consultar las tasas actuales. La aplicación gráfica conserva tasas en caché como respaldo si no puede conectarse a los servicios de cambio.
+
+## 🖥️ Ejecutar la versión de terminal
+
+La aplicación de consola sigue disponible en el código fuente. Necesitas **JDK 17 o superior** y una conexión a Internet. El repositorio incluye Gson en `CountryCurrencyConverter/lib`, así que no hace falta descargar esa dependencia por separado.
+
+### Linux o macOS
+
+```bash
+git clone https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas.git
+cd Sistema_Conversor_de_Monedas/CountryCurrencyConverter
+mkdir -p out
+javac -cp "lib/*" -d out $(find src/main/org -name "*.java" ! -path "*/ui/*")
+java -cp "out:lib/*" main.org.si3ri.convert.BackendCurrencyConverter
+```
+
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas.git
+Set-Location Sistema_Conversor_de_Monedas/CountryCurrencyConverter
+New-Item -ItemType Directory -Force out | Out-Null
+$sources = Get-ChildItem -Path src/main/org -Recurse -Filter *.java | Where-Object { $_.FullName -notmatch '[\\/]ui[\\/]' } | ForEach-Object { $_.FullName }
+javac -cp "lib/*" -d out $sources
+java -cp "out;lib/*" main.org.si3ri.convert.BackendCurrencyConverter
+```
+
+Sigue las indicaciones de la consola: elige una moneda de origen y otra de destino ingresando sus números, escribe el monto y decide si quieres realizar otra conversión.
+
+| Opción | Código | Moneda |
+|:------:|:------:|--------|
+| 1 | `USD` | Dólar estadounidense |
+| 2 | `EUR` | Euro |
+| 3 | `BRL` | Real brasileño |
+| 4 | `COP` | Peso colombiano |
+| 5 | `ARS` | Peso argentino |
+| 6 | `MXN` | Peso mexicano |
 
 ## ✨ Funcionalidades
 
-- Conversión bidireccional de divisas con actualización de resultados al instante.
-- Búsqueda en un catálogo de más de 160 monedas y accesos rápidos a `USD`, `EUR`, `BRL`, `COP`, `ARS` y `MXN`.
-- Tasas del día, montos rápidos e historial reciente de conversiones.
+### Terminal
+
+- Consulta las tasas actuales y realiza conversiones entre las seis divisas disponibles.
+- Menú interactivo, validación de opciones y montos, y hasta tres intentos para entradas inválidas.
+- Permite realizar varias conversiones durante una misma ejecución y evita convertir una moneda a sí misma.
+
+### Windows y Android
+
+- Conversión bidireccional instantánea, con búsqueda de más de 160 monedas y accesos rápidos a `USD`, `EUR`, `BRL`, `COP`, `ARS` y `MXN`.
+- Tasas del día, montos rápidos, historial reciente y copia de resultados al portapapeles.
 - Temas claro y oscuro; interfaz de escritorio inspirada en Windows 11 e interfaz Android con diseño translúcido.
-- Caché local de tasas con duración de 15 minutos, indicador de estado y opción de actualización manual.
-- Consulta a ExchangeRate-API con una API de respaldo para mejorar la disponibilidad.
-- Copia rápida de resultados al portapapeles.
+- Actualización manual y caché de tasas de 15 minutos con indicador de estado.
+- ExchangeRate-API como servicio principal y `open.er-api.com` como respaldo.
 
-## 🧰 Tecnologías
+## 🛠️ Tecnologías
 
-- **Java 17 o superior** y **Gson 2.12.1** para procesar las tasas recibidas en JSON.
-- **ExchangeRate-API** como fuente principal y `open.er-api.com` como respaldo.
-- Interfaz web integrada en la aplicación de escritorio y Android WebView en la aplicación móvil.
+- **Java 17 o superior** y **Gson 2.12.1** para procesar las respuestas JSON.
+- **Java HttpClient** para las solicitudes de red.
+- **ExchangeRate-API** y `open.er-api.com` como fuente de tasas.
+- Interfaz web integrada en la aplicación de escritorio y **Android WebView** para la aplicación móvil.
+- **IntelliJ IDEA** como entorno de desarrollo opcional.
 
 ## 📁 Estructura del repositorio
 
 ```text
-.
+Sistema_Conversor_de_Monedas/
+├── .idea/                                  # Configuración del proyecto en IntelliJ IDEA
 ├── CountryCurrencyConverter/
-│   └── src/main/
-│       ├── org/si3ri/convert/       # Lógica de conversión y aplicación de escritorio
-│       └── resources/ui/            # Interfaces de escritorio
+│   ├── lib/                                # Gson y dependencias incluidas
+│   ├── src/main/org/si3ri/convert/
+│   │   ├── BackendCurrencyConverter.java   # Aplicación interactiva de terminal
+│   │   ├── exception/                      # Excepciones de consulta
+│   │   ├── model/                           # Modelos de monedas y tasas
+│   │   ├── service/                         # Consultas y servicios de cambio
+│   │   └── ui/                              # Aplicación de escritorio
+│   ├── src/main/resources/ui/              # Interfaces gráficas de escritorio
+│   └── src/main/test/                      # Pruebas existentes
 ├── android-app/
-│   ├── src/                         # Actividad Android y puente con la lógica
-│   ├── assets/                      # Interfaz de Android
-│   └── AndroidManifest.xml          # Configuración y versión mínima de Android
+│   ├── assets/                              # Interfaz de Android
+│   ├── res/                                 # Recursos y estilos
+│   ├── src/com/si3ri/conversorglass/        # Actividad y puente Android
+│   └── AndroidManifest.xml                  # Configuración y versión mínima
 ├── LICENSE
 └── README.md
 ```
 
-La distribución de Windows y el APK listos para usar se publican en [Releases](https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases). El código fuente de cada versión está disponible en este repositorio.
+## 🧩 Componentes principales
+
+- **`BackendCurrencyConverter`**: punto de entrada y flujo de interacción de la versión de terminal.
+- **`QueryCurrencyChange`**: consulta las tasas para la aplicación de terminal.
+- **`CurrencyRateService`**: obtiene y almacena tasas con caché local para la aplicación gráfica.
+- **`GlassDesktopApp`**: inicia la interfaz de escritorio y conecta la interfaz con el servicio de tasas.
+- **`MainActivity` y `CurrencyBridge`**: integran la interfaz Android con las funciones nativas.
+
+## 🧪 Pruebas
+
+El repositorio incluye pruebas iniciales en `CountryCurrencyConverter/src/main/test/org/si3ri/convert/BackendCurrencyConverterTests.java`. No se incluye una configuración de Maven o Gradle ni un framework de pruebas automatizadas.
 
 ## 👨‍💻 Autor y licencia
 
-Desarrollado por **Mario Si3ri** como evolución del proyecto de conversión de monedas realizado en el programa **ONE - Oracle Next Education**, en colaboración con **Alura LATAM y Oracle**.
+Desarrollado por **Mario Si3ri**. Se distribuye bajo la **Licencia MIT**; consulta [LICENSE](LICENSE) para conocer sus términos.
 
-Se distribuye bajo la licencia **MIT**. Consulta [LICENSE](LICENSE) para más información.
+---
+
+⭐ Si este proyecto te resulta útil, considera darle una estrella al repositorio.
