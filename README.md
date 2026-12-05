@@ -1,5 +1,12 @@
 # 💱 Sistema Conversor de Monedas
 
+<p align="left">
+  <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white" alt="Java 17 o superior"></a>
+  <a href="https://developer.android.com/"><img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 7.0 o superior"></a>
+  <a href="https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases"><img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Aplicación de escritorio para Windows"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="Licencia MIT"></a>
+</p>
+
 Aplicación de conversión de divisas desarrollada en **Java**. El proyecto conserva su versión interactiva de terminal y también incluye aplicaciones con interfaz gráfica para **Windows** y **Android**. Consulta tasas de cambio en línea y permite convertir seis divisas desde la consola o buscar entre más de 160 monedas en las aplicaciones gráficas.
 
 El proyecto comenzó como parte del programa **ONE - Oracle Next Education**, en colaboración con **Alura LATAM y Oracle**.
@@ -72,11 +79,14 @@ Sigue las indicaciones de la consola: elige una moneda de origen y otra de desti
 
 ## 🛠️ Tecnologías
 
-- **Java 17 o superior** y **Gson 2.12.1** para procesar las respuestas JSON.
-- **Java HttpClient** para las solicitudes de red.
-- **ExchangeRate-API** y `open.er-api.com` como fuente de tasas.
-- Interfaz web integrada en la aplicación de escritorio y **Android WebView** para la aplicación móvil.
-- **IntelliJ IDEA** como entorno de desarrollo opcional.
+- **Java 17 o superior:** lenguaje de las aplicaciones de terminal y escritorio.
+- **Gson 2.12.1:** análisis de las respuestas JSON de las API de tasas.
+- **Java HttpClient:** solicitudes HTTP desde el servicio de conversión.
+- **Java HttpServer:** servidor local que conecta la aplicación de escritorio con su interfaz.
+- **HTML, CSS y JavaScript:** construcción de las interfaces gráficas.
+- **Android SDK y Android WebView:** integración de la interfaz y las funciones nativas de la aplicación Android (compatible con Android 7.0 / API 24 en adelante).
+- **ExchangeRate-API** y **open.er-api.com:** fuente principal y servicio de respaldo para los tipos de cambio.
+- **IntelliJ IDEA:** entorno de desarrollo opcional; el repositorio no incluye configuración de Maven o Gradle.
 
 ## 📁 Estructura del repositorio
 
@@ -88,9 +98,9 @@ Sistema_Conversor_de_Monedas/
 │   ├── src/main/org/si3ri/convert/
 │   │   ├── BackendCurrencyConverter.java   # Aplicación interactiva de terminal
 │   │   ├── exception/                      # Excepciones de consulta
-│   │   ├── model/                          # Modelos de monedas y tasas
-│   │   ├── service/                        # Consultas y servicios de cambio
-│   │   └── ui/                             # Aplicación de escritorio
+│   │   ├── model/                           # Modelos de monedas y tasas
+│   │   ├── service/                         # Consultas y servicios de cambio
+│   │   └── ui/                              # Aplicación de escritorio
 │   ├── src/main/resources/ui/              # Interfaces gráficas de escritorio
 │   └── src/main/test/                      # Pruebas existentes
 ├── android-app/
