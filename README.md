@@ -1,13 +1,17 @@
 # 💱 Sistema Conversor de Monedas
 
-<p align="left">
+<p align="center">Convierte divisas desde Windows, Android o la terminal.</p>
+
+<p align="center">
   <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white" alt="Java 17 o superior"></a>
   <a href="https://developer.android.com/"><img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 7.0 o superior"></a>
   <a href="https://github.com/MarioSi3ri/Sistema_Conversor_de_Monedas/releases"><img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Aplicación de escritorio para Windows"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="Licencia MIT"></a>
 </p>
 
-Aplicación de conversión de divisas desarrollada en **Java**. El proyecto conserva su versión interactiva de terminal y también incluye aplicaciones con interfaz gráfica para **Windows** y **Android**. Consulta tasas de cambio en línea y permite convertir seis divisas desde la consola o buscar entre más de 160 monedas en las aplicaciones gráficas.
+<h2 align="center">Descripción</h2>
+
+<p align="center">Aplicación de conversión de divisas desarrollada en <strong>Java</strong>. El proyecto conserva su versión interactiva de terminal y también incluye aplicaciones con interfaz gráfica para <strong>Windows</strong> y <strong>Android</strong>. Consulta tasas de cambio en línea y permite convertir seis divisas desde la consola o buscar entre más de 160 monedas en las aplicaciones gráficas.</p>
 
 El proyecto comenzó como parte del programa **ONE - Oracle Next Education**, en colaboración con **Alura LATAM y Oracle**.
 
