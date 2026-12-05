@@ -13,7 +13,7 @@
 
 Aplicación de conversión de divisas desarrollada en <strong>Java</strong>. El proyecto conserva su versión interactiva de terminal y también incluye aplicaciones con interfaz gráfica para <strong>Windows</strong> y <strong>Android</strong>. Consulta tasas de cambio en línea y permite convertir seis divisas desde la consola o buscar entre más de 160 monedas en las aplicaciones gráficas.
 
-El proyecto comenzó como parte del programa **ONE - Oracle Next Education**, en colaboración con **Alura LATAM y Oracle**.
+El proyecto comenzó como parte del Grupo 6 (**G6**) del programa **ONE - Oracle Next Education**, en colaboración con **Alura LATAM y Oracle**.
 
 ## 📦 Descargar las aplicaciones gráficas
 
@@ -108,10 +108,10 @@ Sistema_Conversor_de_Monedas/
 │   ├── src/main/resources/ui/              # Interfaces gráficas de escritorio
 │   └── src/main/test/                      # Pruebas existentes
 ├── android-app/
-│   ├── assets/                              # Interfaz de Android
-│   ├── res/                                 # Recursos y estilos
-│   ├── src/com/si3ri/conversorglass/        # Actividad y puente Android
-│   └── AndroidManifest.xml                  # Configuración y versión mínima
+│   ├── assets/                             # Interfaz de Android
+│   ├── res/                                # Recursos y estilos
+│   ├── src/com/si3ri/conversorglass/       # Actividad y puente Android
+│   └── AndroidManifest.xml                 # Configuración y versión mínima
 ├── LICENSE
 └── README.md
 ```
