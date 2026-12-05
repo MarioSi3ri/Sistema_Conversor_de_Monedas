@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Conversor Glass 2026</title>
+  <style>
+    :root {
+      --bg-base: #070b16;
+      --orb-1: rgba(56, 189, 248, 0.55);
+      --orb-2: rgba(139, 92, 246, 0.52);
+      --orb-3: rgba(16, 185, 129, 0.44);
+      --orb-4: rgba(236, 72, 153, 0.35);
+
+      --glass-bg: rgba(255, 255, 255, 0.085);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.13);
+      --glass-bg-pill: rgba(255, 255, 255, 0.11);
+      --glass-bg-active: rgba(255, 255, 255, 0.24);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-highlight: rgba(255, 255, 255, 0.52);
+      --glass-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.58), 0 4px 16px rgba(0, 0, 0, 0.28);
+
+      --text-primary: #f8fafc;
+      --text-secondary: rgba(241, 245, 249, 0.72);
+      --text-muted: rgba(226, 232, 240, 0.50);
+
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+
+      --sheet-bg: rgba(15, 23, 42, 0.84);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #e7effb;
+      --orb-1: rgba(56, 189, 248, 0.55);
+      --orb-2: rgba(168, 85, 247, 0.38);
+      --orb-3: rgba(52, 211, 153, 0.45);
+      --orb-4: rgba(251, 146, 60, 0.35);
+
+      --glass-bg: rgba(255, 255, 255, 0.52);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.72);
+      --glass-bg-pill: rgba(255, 255, 255, 0.58);
+      --glass-bg-active: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-highlight: rgba(255, 255, 255, 0.98);
+      --glass-shadow: 0 22px 50px -14px rgba(15, 23, 42, 0.16), 0 4px 16px rgba(15, 23, 42, 0.06);
+
+      --text-primary: #0f172a;
+      --text-secondary: rgba(15, 23, 42, 0.68);
+      --text-muted: rgba(15, 23, 42, 0.46);
+
+      --accent: #0284c7;
+      --accent-2: #6366f1;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #e11d48;
+
+      --sheet-bg: rgba(244, 248, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-out), color 0.35s ease;
+    }
+
+    /* Animated Liquid Aurora Mesh Wallpaper */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(75px);
+      opacity: 0.88;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, var(--orb-1), transparent 70%);
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      top: 18%;
+      right: -130px;
+      background: radial-gradient(circle, var(--orb-2), transparent 70%);
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 350px;
+      height: 350px;
+      bottom: -90px;
+      left: -60px;
+      background: radial-gradient(circle, var(--orb-3), transparent 70%);
+      animation: drift3 20s ease-in-out infinite alternate;
+    }
+
+    .orb-4 {
+      width: 260px;
+      height: 260px;
+      bottom: 22%;
+      right: 10%;
+      background: radial-gradient(circle, var(--orb-4), transparent 72%);
+      animation: drift1 26s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 38px) scale(1.12); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-50px, 45px) scale(0.94); }
+    }
+    @keyframes drift3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -45px) scale(1.1); }
+    }
+
+    /* Subtle noise sheen for liquid glass depth */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(255,255,255,0.7) 0.6px, transparent 0.6px);
+      background-size: 14px 14px;
+    }
+
+    /* Main Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 470px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Liquid Glass Surface Mixin */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(36px) saturate(195%);
+      -webkit-backdrop-filter: blur(36px) saturate(195%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        var(--glass-shadow),
+        inset 0 1.5px 1px var(--glass-highlight),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.04) 38%,
+        rgba(255, 255, 255, 0.0) 65%,
+        rgba(255, 255, 255, 0.10) 100%
+      );
+      opacity: 0.65;
+    }
+
+    /* Top Bar / Dynamic Island Status */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .status-island {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg-elevated);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 1px var(--glass-highlight), 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+    .live-dot.stale {
+      background: var(--warning);
+      box-shadow: 0 0 10px var(--warning);
+    }
+    .live-dot.error {
+      background: var(--danger);
+      box-shadow: 0 0 10px var(--danger);
+      animation: none;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.82); }
+    }
+
+    .status-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .status-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-sub {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .glass-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-elevated);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: inset 0 1px 1px var(--glass-highlight), 0 8px 20px rgba(0, 0, 0, 0.15);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.3s var(--spring), background 0.25s ease;
+    }
+
+    .glass-icon-btn:hover {
+      background: var(--glass-bg-active);
+    }
+
+    .glass-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .glass-icon-btn.spinning svg {
+      animation: spin360 0.85s linear infinite;
+    }
+
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Header */
+    .hero-header {
+      padding: 2px 4px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .hero-header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-2026 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--glass-bg-pill);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 1px var(--glass-highlight);
+      color: var(--text-secondary);
+    }
+
+    /* Converter Stack */
+    .converter-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .currency-card {
+      border-radius: 28px;
+      padding: 18px 18px 16px;
+      transition: transform 0.35s var(--spring), box-shadow 0.3s ease;
+    }
+
+    .currency-card:focus-within {
+      box-shadow:
+        var(--glass-shadow),
+        inset 0 1.5px 1px var(--glass-highlight),
+        0 0 0 1.5px rgba(56, 189, 248, 0.55);
+    }
+
+    .card-top-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .copy-chip {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-pill);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.25s var(--spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-chip:hover {
+      background: var(--glass-bg-active);
+      color: var(--text-primary);
+    }
+
+    .copy-chip:active {
+      transform: scale(0.92);
+    }
+
+    .card-main-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .currency-selector-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px 9px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-pill);
+      box-shadow: inset 0 1px 1px var(--glass-highlight), 0 6px 16px rgba(0, 0, 0, 0.12);
+      color: var(--text-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--spring), background 0.25s ease;
+    }
+
+    .currency-selector-btn:hover {
+      background: var(--glass-bg-active);
+    }
+
+    .currency-selector-btn:active {
+      transform: scale(0.95);
+    }
+
+    .flag-bubble {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    }
+
+    .currency-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .currency-code-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .currency-name {
+      font-size: 11px;
+      color: var(--text-secondary);
+      max-width: 116px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .amount-input-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .amount-field-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .currency-symbol {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    .amount-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding: 0;
+    }
+
+    .amount-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .amount-formatted-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Floating Swap Button */
+    .swap-btn-anchor {
+      position: relative;
+      height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 4;
+    }
+
+    .swap-glass-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--glass-highlight);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.36), rgba(129, 140, 248, 0.34));
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.35),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.45s var(--spring), box-shadow 0.3s ease;
+    }
+
+    .swap-glass-btn:hover {
+      transform: scale(1.08);
+      box-shadow:
+        0 14px 32px rgba(56, 189, 248, 0.35),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+    }
+
+    .swap-glass-btn:active {
+      transform: scale(0.92);
+    }
+
+    .swap-glass-btn svg {
+      transition: transform 0.45s var(--spring);
+    }
+
+    .swap-glass-btn.rotated svg {
+      transform: rotate(180deg);
+    }
+
+    /* Quick Amount Pills */
+    .quick-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 1px;
+    }
+    .quick-pills-row::-webkit-scrollbar { display: none; }
+
+    .quick-pill {
+      flex: 1 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-pill);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: inset 0 1px 1px var(--glass-highlight);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .quick-pill:hover, .quick-pill.active {
+      background: var(--glass-bg-active);
+      color: var(--text-primary);
+    }
+
+    .quick-pill:active {
+      transform: scale(0.93);
+    }
+
+    /* Live Exchange Rate Capsule */
+    .rate-capsule {
+      border-radius: 22px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rate-capsule-left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rate-primary {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .rate-secondary {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rate-tag {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: var(--success);
+      white-space: nowrap;
+    }
+
+    /* Multi-Currency Watchlist Grid */
+    .section-card {
+      border-radius: 26px;
+      padding: 16px;
+    }
+
+    .section-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .rates-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .rate-tile {
+      padding: 11px 12px;
+      border-radius: 18px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-pill);
+      box-shadow: inset 0 1px 1px var(--glass-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+      transition: transform 0.28s var(--spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rate-tile:hover {
+      background: var(--glass-bg-active);
+      transform: translateY(-1px);
+    }
+
+    .rate-tile:active {
+      transform: scale(0.96);
+    }
+
+    .rate-tile.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .tile-code {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tile-unit {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile-value {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Recent History */
+    .history-list {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-pill);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.2s ease, transform 0.25s var(--spring);
+    }
+
+    .history-item:hover {
+      background: var(--glass-bg-active);
+    }
+
+    .history-item:active {
+      transform: scale(0.98);
+    }
+
+    .history-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* Modal Sheet (Currency Picker) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.54);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .glass-sheet {
+      width: 100%;
+      max-width: 470px;
+      max-height: 82vh;
+      border-radius: 32px 32px 0 0;
+      background: var(--sheet-bg);
+      backdrop-filter: blur(42px) saturate(210%);
+      -webkit-backdrop-filter: blur(42px) saturate(210%);
+      border: 1px solid var(--glass-border);
+      border-bottom: none;
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5), inset 0 1.5px 1px var(--glass-highlight);
+      padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateY(100%);
+      transition: transform 0.42s var(--ease-out);
+    }
+
+    .sheet-backdrop.open .glass-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-grabber {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      margin: 0 auto 2px;
+      opacity: 0.6;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-close-btn {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-pill);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .search-glass-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-pill);
+      box-shadow: inset 0 1px 1px var(--glass-highlight);
+    }
+
+    .search-glass-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14.5px;
+    }
+
+    .search-glass-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .currency-list-scroll {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+
+    .list-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 6px 4px 2px;
+    }
+
+    .picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      background: var(--glass-bg-pill);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.2s var(--spring);
+    }
+
+    .picker-row:hover {
+      background: var(--glass-bg-active);
+    }
+
+    .picker-row.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .picker-row-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .picker-code {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .picker-name {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .picker-rate {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Toast */
+    .toast-pill {
+      position: fixed;
+      bottom: calc(26px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--glass-bg-elevated);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid var(--glass-highlight);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.35s var(--spring);
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 2px 8px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="noise-overlay"></div>
+
+  <main class="app-shell">
+    <!-- Dynamic Island / Sync Pill -->
+    <div class="top-bar">
+      <div class="status-island" id="statusIsland">
+        <span class="live-dot" id="liveDot"></span>
+        <div class="status-text">
+          <span class="status-title" id="statusTitle">Conectando tasas del día...</span>
+          <span class="status-sub" id="statusSub">ExchangeRate-API • Gson</span>
+        </div>
+      </div>
+      <div class="icon-pill-group">
+        <button class="glass-icon-btn" id="refreshBtn" title="Actualizar tasas del día" aria-label="Actualizar tasas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+        <button class="glass-icon-btn" id="themeBtn" title="Cambiar tema Glass" aria-label="Cambiar tema">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-header">
+      <h1>Conversor Glass</h1>
+      <span class="badge-2026">iOS 26 • EN VIVO</span>
+    </div>
+
+    <!-- Converter Cards -->
+    <section class="converter-stack">
+      <!-- Origin Card -->
+      <div class="liquid-glass currency-card">
+        <div class="card-top-row">
+          <span class="card-label">De</span>
+          <button class="copy-chip" id="clearBtn" type="button">Limpiar</button>
+        </div>
+        <div class="card-main-row">
+          <button class="currency-selector-btn" id="fromSelector" type="button">
+            <span class="flag-bubble" id="fromFlag">🇺🇸</span>
+            <div class="currency-meta">
+              <span class="currency-code-row">
+                <span id="fromCode">USD</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+              <span class="currency-name" id="fromName">Dólar estadounidense</span>
+            </div>
+          </button>
+
+          <div class="amount-input-wrap">
+            <div class="amount-field-row">
+              <span class="currency-symbol" id="fromSymbol">$</span>
+              <input
+                id="fromInput"
+                class="amount-input"
+                type="text"
+                inputmode="decimal"
+                value="100"
+                placeholder="0"
+                autocomplete="off"
+              />
+            </div>
+            <div class="amount-formatted-sub" id="fromFormatted">100.00 USD</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Swap Pill -->
+      <div class="swap-btn-anchor">
+        <button class="swap-glass-btn" id="swapBtn" type="button" title="Intercambiar monedas" aria-label="Intercambiar monedas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
+            <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Destination Card -->
+      <div class="liquid-glass currency-card">
+        <div class="card-top-row">
+          <span class="card-label">A</span>
+          <button class="copy-chip" id="copyBtn" type="button">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copiar
+          </button>
+        </div>
+        <div class="card-main-row">
+          <button class="currency-selector-btn" id="toSelector" type="button">
+            <span class="flag-bubble" id="toFlag">🇲🇽</span>
+            <div class="currency-meta">
+              <span class="currency-code-row">
+                <span id="toCode">MXN</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </span>
+              <span class="currency-name" id="toName">Peso mexicano</span>
+            </div>
+          </button>
+
+          <div class="amount-input-wrap">
+            <div class="amount-field-row">
+              <span class="currency-symbol" id="toSymbol">$</span>
+              <input
+                id="toInput"
+                class="amount-input"
+                type="text"
+                inputmode="decimal"
+                value="0"
+                placeholder="0"
+                autocomplete="off"
+              />
+            </div>
+            <div class="amount-formatted-sub" id="toFormatted">0.00 MXN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Amount Presets -->
+    <div class="quick-pills-row" id="quickPills">
+      <button class="quick-pill" data-amount="1" type="button">$1</button>
+      <button class="quick-pill" data-amount="10" type="button">$10</button>
+      <button class="quick-pill active" data-amount="100" type="button">$100</button>
+      <button class="quick-pill" data-amount="500" type="button">$500</button>
+      <button class="quick-pill" data-amount="1000" type="button">$1,000</button>
+      <button class="quick-pill" data-amount="5000" type="button">$5,000</button>
+    </div>
+
+    <!-- Live Rate Capsule -->
+    <div class="liquid-glass rate-capsule">
+      <div class="rate-capsule-left">
+        <span class="rate-primary" id="ratePrimary">1 USD = -- MXN</span>
+        <span class="rate-secondary" id="rateInverse">1 MXN = -- USD</span>
+      </div>
+      <span class="rate-tag" id="rateTag">Tasa del día</span>
+    </div>
+
+    <!-- Daily Watchlist Grid -->
+    <section class="liquid-glass section-card">
+      <div class="section-header">
+        <span class="section-title">Tasas principales al día</span>
+        <span class="section-sub">Toca para seleccionar destino</span>
+      </div>
+      <div class="rates-grid" id="ratesGrid"></div>
+    </section>
+
+    <!-- Recent Conversions -->
+    <section class="liquid-glass section-card" id="historyCard" style="display: none;">
+      <div class="section-header">
+        <span class="section-title">Historial reciente</span>
+        <button class="copy-chip" id="clearHistoryBtn" type="button">Borrar</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <div class="footer-note" id="footerNote">
+      Actualización diaria automática • CountryCurrencyConverter + Gson
+    </div>
+  </main>
+
+  <!-- Currency Picker Bottom Sheet -->
+  <div class="sheet-backdrop" id="pickerBackdrop">
+    <div class="glass-sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h2 id="sheetTitle">Seleccionar moneda</h2>
+        <button class="sheet-close-btn" id="sheetCloseBtn" type="button">Cerrar</button>
+      </div>
+      <div class="search-glass-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.65;flex-shrink:0;">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="pickerSearch" type="text" placeholder="Buscar código, moneda o país..." autocomplete="off" />
+      </div>
+      <div class="currency-list-scroll" id="pickerList"></div>
+    </div>
+  </div>
+
+  <div class="toast-pill" id="toastPill">Copiado</div>
+
+  <script>
+    (function () {
+      const CORE_CODES = ["USD", "EUR", "BRL", "COP", "ARS", "MXN"];
+
+      const CURRENCY_CATALOG = {
+        USD: { name: "Dólar estadounidense", symbol: "$", flag: "🇺🇸" },
+        EUR: { name: "Euro", symbol: "€", flag: "🇪🇺" },
+        BRL: { name: "Real brasileño", symbol: "R$", flag: "🇧🇷" },
+        COP: { name: "Peso colombiano", symbol: "$", flag: "🇨🇴" },
+        ARS: { name: "Peso argentino", symbol: "$", flag: "🇦🇷" },
+        MXN: { name: "Peso mexicano", symbol: "$", flag: "🇲🇽" },
+        GBP: { name: "Libra esterlina", symbol: "£", flag: "🇬🇧" },
+        CAD: { name: "Dólar canadiense", symbol: "C$", flag: "🇨🇦" },
+        JPY: { name: "Yen japonés", symbol: "¥", flag: "🇯🇵" },
+        CHF: { name: "Franco suizo", symbol: "Fr", flag: "🇨🇭" },
+        CNY: { name: "Yuan chino", symbol: "¥", flag: "🇨🇳" },
+        CLP: { name: "Peso chileno", symbol: "$", flag: "🇨🇱" },
+        PEN: { name: "Sol peruano", symbol: "S/", flag: "🇵🇪" },
+        UYU: { name: "Peso uruguayo", symbol: "$U", flag: "🇺🇾" },
+        PYG: { name: "Guaraní paraguayo", symbol: "₲", flag: "🇵🇾" },
+        BOB: { name: "Boliviano", symbol: "Bs", flag: "🇧🇴" },
+        CRC: { name: "Colón costarricense", symbol: "₡", flag: "🇨🇷" },
+        GTQ: { name: "Quetzal guatemalteco", symbol: "Q", flag: "🇬🇹" },
+        DOP: { name: "Peso dominicano", symbol: "RD$", flag: "🇩🇴" },
+        AUD: { name: "Dólar australiano", symbol: "A$", flag: "🇦🇺" },
+        NZD: { name: "Dólar neozelandés", symbol: "NZ$", flag: "🇳🇿" },
+        KRW: { name: "Won surcoreano", symbol: "₩", flag: "🇰🇷" },
+        INR: { name: "Rupia india", symbol: "₹", flag: "🇮🇳" },
+        SEK: { name: "Corona sueca", symbol: "kr", flag: "🇸🇪" },
+        NOK: { name: "Corona noruega", symbol: "kr", flag: "🇳🇴" },
+        DKK: { name: "Corona danesa", symbol: "kr", flag: "🇩🇰" },
+        PLN: { name: "Zloty polaco", symbol: "zł", flag: "🇵🇱" },
+        TRY: { name: "Lira turca", symbol: "₺", flag: "🇹🇷" },
+        RUB: { name: "Rublo ruso", symbol: "₽", flag: "🇷🇺" },
+        ZAR: { name: "Rand sudafricano", symbol: "R", flag: "🇿🇦" },
+        AED: { name: "Dírham EAU", symbol: "د.إ", flag: "🇦🇪" },
+        SAR: { name: "Riyal saudí", symbol: "﷼", flag: "🇸🇦" },
+        SGD: { name: "Dólar de Singapur", symbol: "S$", flag: "🇸🇬" },
+        HKD: { name: "Dólar de Hong Kong", symbol: "HK$", flag: "🇭🇰" },
+        TWD: { name: "Nuevo dólar taiwanés", symbol: "NT$", flag: "🇹🇼" },
+        THB: { name: "Baht tailandés", symbol: "฿", flag: "🇹🇭" },
+        ILS: { name: "Nuevo séquel israelí", symbol: "₪", flag: "🇮🇱" }
+      };
+
+      const state = {
+        from: localStorage.getItem("glass_from") || "USD",
+        to: localStorage.getItem("glass_to") || "MXN",
+        amount: parseFloat(localStorage.getItem("glass_amount") || "100") || 100,
+        lastEdited: "from",
+        rates: {},
+        baseCode: "USD",
+        lastUpdateUtc: "",
+        source: "loading",
+        stale: false,
+        pickerTarget: "from",
+        history: JSON.parse(localStorage.getItem("glass_history") || "[]"),
+        theme: localStorage.getItem("glass_theme") || "dark"
+      };
+
+      // Apply saved theme
+      document.documentElement.setAttribute("data-theme", state.theme);
+
+      // Elements
+      const el = {
+        liveDot: document.getElementById("liveDot"),
+        statusTitle: document.getElementById("statusTitle"),
+        statusSub: document.getElementById("statusSub"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        themeBtn: document.getElementById("themeBtn"),
+        fromSelector: document.getElementById("fromSelector"),
+        toSelector: document.getElementById("toSelector"),
+        fromFlag: document.getElementById("fromFlag"),
+        fromCode: document.getElementById("fromCode"),
+        fromName: document.getElementById("fromName"),
+        fromSymbol: document.getElementById("fromSymbol"),
+        fromInput: document.getElementById("fromInput"),
+        fromFormatted: document.getElementById("fromFormatted"),
+        toFlag: document.getElementById("toFlag"),
+        toCode: document.getElementById("toCode"),
+        toName: document.getElementById("toName"),
+        toSymbol: document.getElementById("toSymbol"),
+        toInput: document.getElementById("toInput"),
+        toFormatted: document.getElementById("toFormatted"),
+        swapBtn: document.getElementById("swapBtn"),
+        clearBtn: document.getElementById("clearBtn"),
+        copyBtn: document.getElementById("copyBtn"),
+        quickPills: document.getElementById("quickPills"),
+        ratePrimary: document.getElementById("ratePrimary"),
+        rateInverse: document.getElementById("rateInverse"),
+        rateTag: document.getElementById("rateTag"),
+        ratesGrid: document.getElementById("ratesGrid"),
+        historyCard: document.getElementById("historyCard"),
+        historyList: document.getElementById("historyList"),
+        clearHistoryBtn: document.getElementById("clearHistoryBtn"),
+        pickerBackdrop: document.getElementById("pickerBackdrop"),
+        sheetTitle: document.getElementById("sheetTitle"),
+        sheetCloseBtn: document.getElementById("sheetCloseBtn"),
+        pickerSearch: document.getElementById("pickerSearch"),
+        pickerList: document.getElementById("pickerList"),
+        toastPill: document.getElementById("toastPill")
+      };
+
+      // Android async callback support
+      const androidCallbacks = {};
+      let androidReqSeq = 0;
+      window.__onAndroidRates = function (requestId, jsonStr) {
+        const cb = androidCallbacks[requestId];
+        if (cb) {
+          delete androidCallbacks[requestId];
+          try {
+            cb.resolve(JSON.parse(jsonStr));
+          } catch (err) {
+            cb.reject(err);
+          }
+        }
+      };
+
+      async function fetchRates(base, force) {
+        if (window.AndroidBridge && typeof window.AndroidBridge.requestRates === "function") {
+          return new Promise((resolve, reject) => {
+            const reqId = "req_" + (++androidReqSeq);
+            androidCallbacks[reqId] = { resolve, reject };
+            window.AndroidBridge.requestRates(reqId, base, Boolean(force));
+            setTimeout(() => {
+              if (androidCallbacks[reqId]) {
+                delete androidCallbacks[reqId];
+                reject(new Error("Tiempo de espera agotado"));
+              }
+            }, 15000);
+          });
+        }
+
+        // Desktop embedded Java HttpServer
+        try {
+          const res = await fetch(`/api/rates?base=${encodeURIComponent(base)}&force=${force ? "1" : "0"}`, {
+            cache: "no-store"
+          });
+          if (res.ok) {
+            return await res.json();
+          }
+        } catch (_) {
+          // Recurre a la API abierta directa cuando se abre como un HTML estático independiente
+        }
+
+        const fallbackRes = await fetch(`https://open.er-api.com/v6/latest/${encodeURIComponent(base)}`);
+        if (!fallbackRes.ok) {
+          throw new Error(`HTTP ${fallbackRes.status}`);
+        }
+        const data = await fallbackRes.json();
+        data.source = "live";
+        data.fetched_at_ms = Date.now();
+        data.stale = false;
+        return data;
+      }
+
+      function getCurrencyMeta(code) {
+        if (CURRENCY_CATALOG[code]) {
+          return CURRENCY_CATALOG[code];
+        }
+        return { name: `Divisa ${code}`, symbol: code, flag: "🌐" };
+      }
+
+      function formatNumber(num, maxDecimals = 4) {
+        if (!Number.isFinite(num)) return "0";
+        const abs = Math.abs(num);
+        const decimals = abs >= 1000 ? 2 : abs >= 1 ? Math.min(4, maxDecimals) : 6;
+        return new Intl.NumberFormat("es-MX", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: decimals
+        }).format(num);
+      }
+
+      function formatInputNumber(num) {
+        if (!Number.isFinite(num)) return "0";
+        const rounded = Math.round(num * 10000) / 10000;
+        return String(rounded);
+      }
+
+      function parseNumericInput(raw) {
+        const cleaned = String(raw || "").replace(/,/g, ".").replace(/[^0-9.]/g, "");
+        const parts = cleaned.split(".");
+        const normalized = parts.length > 2 ? parts[0] + "." + parts.slice(1).join("") : cleaned;
+        const val = parseFloat(normalized);
+        return Number.isFinite(val) ? val : 0;
+      }
+
+      function getRate(fromCode, toCode) {
+        if (fromCode === toCode) return 1;
+        const rates = state.rates || {};
+        if (state.baseCode === fromCode && rates[toCode]) {
+          return rates[toCode];
+        }
+        const fromRate = fromCode === state.baseCode ? 1 : rates[fromCode];
+        const toRate = toCode === state.baseCode ? 1 : rates[toCode];
+        if (fromRate && toRate) {
+          return toRate / fromRate;
+        }
+        return null;
+      }
+
+      function updateCurrencyCards() {
+        const fromMeta = getCurrencyMeta(state.from);
+        const toMeta = getCurrencyMeta(state.to);
+
+        el.fromFlag.textContent = fromMeta.flag;
+        el.fromCode.textContent = state.from;
+        el.fromName.textContent = fromMeta.name;
+        el.fromSymbol.textContent = fromMeta.symbol;
+
+        el.toFlag.textContent = toMeta.flag;
+        el.toCode.textContent = state.to;
+        el.toName.textContent = toMeta.name;
+        el.toSymbol.textContent = toMeta.symbol;
+
+        const rate = getRate(state.from, state.to);
+        if (rate !== null) {
+          const inv = rate > 0 ? 1 / rate : 0;
+          el.ratePrimary.textContent = `1 ${state.from} = ${formatNumber(rate, 4)} ${state.to}`;
+          el.rateInverse.textContent = `1 ${state.to} = ${formatNumber(inv, 4)} ${state.from}`;
+
+          if (state.lastEdited === "from") {
+            const converted = state.amount * rate;
+            if (document.activeElement !== el.toInput) {
+              el.toInput.value = formatInputNumber(converted);
+            }
+            el.fromFormatted.textContent = `${formatNumber(state.amount, 2)} ${state.from}`;
+            el.toFormatted.textContent = `${formatNumber(converted, 2)} ${state.to}`;
+          } else {
+            const toVal = parseNumericInput(el.toInput.value);
+            const convertedFrom = rate > 0 ? toVal / rate : 0;
+            state.amount = convertedFrom;
+            if (document.activeElement !== el.fromInput) {
+              el.fromInput.value = formatInputNumber(convertedFrom);
+            }
+            el.fromFormatted.textContent = `${formatNumber(convertedFrom, 2)} ${state.from}`;
+            el.toFormatted.textContent = `${formatNumber(toVal, 2)} ${state.to}`;
+          }
+        } else {
+          el.ratePrimary.textContent = `1 ${state.from} = -- ${state.to}`;
+          el.rateInverse.textContent = `1 ${state.to} = -- ${state.from}`;
+        }
+
+        // Update quick pill active state
+        document.querySelectorAll(".quick-pill").forEach((btn) => {
+          const val = parseFloat(btn.dataset.amount);
+          btn.classList.toggle("active", Math.abs(val - state.amount) < 0.0001);
+        });
+
+        renderRatesGrid();
+        persistState();
+      }
+
+      function renderRatesGrid() {
+        const watchlist = [...CORE_CODES];
+        ["GBP", "CAD", "JPY", "CHF"].forEach((c) => {
+          if (!watchlist.includes(c) && state.rates[c]) {
+            watchlist.push(c);
+          }
+        });
+
+        const visible = watchlist.filter((code) => code !== state.from).slice(0, 6);
+        el.ratesGrid.innerHTML = "";
+
+        visible.forEach((code) => {
+          const meta = getCurrencyMeta(code);
+          const rate = getRate(state.from, code);
+          const converted = rate !== null ? state.amount * rate : 0;
+
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "rate-tile" + (code === state.to ? " selected" : "");
+          tile.innerHTML = `
+            <div class="tile-head">
+              <span class="tile-code"><span>${meta.flag}</span> ${code}</span>
+              <span class="tile-unit">${rate !== null ? "×" + formatNumber(rate, 4) : "--"}</span>
+            </div>
+            <div class="tile-value">${meta.symbol} ${rate !== null ? formatNumber(converted, 2) : "--"}</div>
+          `;
+          tile.addEventListener("click", () => {
+            state.to = code;
+            state.lastEdited = "from";
+            updateCurrencyCards();
+            recordHistory();
+          });
+          el.ratesGrid.appendChild(tile);
+        });
+      }
+
+      function renderHistory() {
+        if (!state.history.length) {
+          el.historyCard.style.display = "none";
+          return;
+        }
+        el.historyCard.style.display = "block";
+        el.historyList.innerHTML = "";
+        state.history.slice(0, 5).forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "history-item";
+          btn.innerHTML = `
+            <span><strong>${formatNumber(item.amount, 2)} ${item.from}</strong> → ${formatNumber(item.result, 2)} ${item.to}</span>
+            <span class="history-time">${item.time}</span>
+          `;
+          btn.addEventListener("click", () => {
+            state.from = item.from;
+            state.to = item.to;
+            state.amount = item.amount;
+            state.lastEdited = "from";
+            el.fromInput.value = formatInputNumber(item.amount);
+            loadRates(state.from, false);
+          });
+          el.historyList.appendChild(btn);
+        });
+      }
+
+      let historyTimer = null;
+      function scheduleHistoryRecord() {
+        clearTimeout(historyTimer);
+        historyTimer = setTimeout(recordHistory, 900);
+      }
+
+      function recordHistory() {
+        const rate = getRate(state.from, state.to);
+        if (rate === null || state.amount <= 0) return;
+        const result = state.amount * rate;
+        const nowLabel = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+        const top = state.history[0];
+        if (top && top.from === state.from && top.to === state.to && Math.abs(top.amount - state.amount) < 0.001) {
+          return;
+        }
+        state.history.unshift({
+          from: state.from,
+          to: state.to,
+          amount: state.amount,
+          result,
+          time: nowLabel
+        });
+        state.history = state.history.slice(0, 6);
+        localStorage.setItem("glass_history", JSON.stringify(state.history));
+        renderHistory();
+      }
+
+      function persistState() {
+        localStorage.setItem("glass_from", state.from);
+        localStorage.setItem("glass_to", state.to);
+        localStorage.setItem("glass_amount", String(state.amount));
+      }
+
+      function updateStatusUI(payload) {
+        el.liveDot.classList.remove("stale", "error");
+        if (!payload || payload.source === "error" || !payload.conversion_rates) {
+          el.liveDot.classList.add("error");
+          el.statusTitle.textContent = "Sin conexión a tasas";
+          el.statusSub.textContent = payload && payload.error ? payload.error : "Toca actualizar para reintentar";
+          el.rateTag.textContent = "Sin señal";
+          return;
+        }
+
+        const fetchedDate = payload.fetched_at_ms ? new Date(payload.fetched_at_ms) : new Date();
+        const timeStr = fetchedDate.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+
+        let apiDateLabel = "Hoy";
+        if (payload.time_last_update_utc) {
+          const parsed = new Date(payload.time_last_update_utc);
+          if (!Number.isNaN(parsed.getTime())) {
+            apiDateLabel = parsed.toLocaleDateString("es-MX", { day: "2-digit", month: "short" });
+          }
+        }
+
+        if (payload.stale || payload.source === "cache") {
+          el.liveDot.classList.add("stale");
+          el.statusTitle.textContent = `Caché local • ${apiDateLabel}`;
+          el.statusSub.textContent = `Guardado ${timeStr} • Toca ↻ para reintentar`;
+          el.rateTag.textContent = "Modo caché";
+        } else {
+          el.statusTitle.textContent = `Tasas al día • ${apiDateLabel}`;
+          el.statusSub.textContent = `Sincronizado ${timeStr} • Base ${payload.base_code || state.from}`;
+          el.rateTag.textContent = payload.source === "fallback" ? "En vivo (Respaldo)" : "En vivo";
+        }
+      }
+
+      async function loadRates(base, force) {
+        el.refreshBtn.classList.add("spinning");
+        try {
+          const payload = await fetchRates(base, force);
+          if (payload && payload.conversion_rates && Object.keys(payload.conversion_rates).length > 0) {
+            state.rates = payload.conversion_rates;
+            state.baseCode = payload.base_code || base;
+            state.lastUpdateUtc = payload.time_last_update_utc || "";
+            state.source = payload.source || "live";
+            state.stale = Boolean(payload.stale);
+            updateStatusUI(payload);
+            updateCurrencyCards();
+          } else {
+            updateStatusUI(payload);
+          }
+        } catch (err) {
+          updateStatusUI({ source: "error", error: err.message });
+          showToast("No se pudo actualizar la tasa");
+        } finally {
+          el.refreshBtn.classList.remove("spinning");
+        }
+      }
+
+      // Currency Picker Sheet
+      function openPicker(target) {
+        state.pickerTarget = target;
+        el.sheetTitle.textContent = target === "from" ? "Moneda de origen" : "Moneda de destino";
+        el.pickerSearch.value = "";
+        renderPickerList("");
+        el.pickerBackdrop.classList.add("open");
+        setTimeout(() => el.pickerSearch.focus(), 160);
+      }
+
+      function closePicker() {
+        el.pickerBackdrop.classList.remove("open");
+      }
+
+      function renderPickerList(query) {
+        const q = (query || "").trim().toLowerCase();
+        const availableCodes = new Set([
+          ...CORE_CODES,
+          ...Object.keys(CURRENCY_CATALOG),
+          ...Object.keys(state.rates || {})
+        ]);
+        const currentSelected = state.pickerTarget === "from" ? state.from : state.to;
+
+        const matches = (code) => {
+          if (!q) return true;
+          const meta = getCurrencyMeta(code);
+          return code.toLowerCase().includes(q) || meta.name.toLowerCase().includes(q);
+        };
+
+        const coreFiltered = CORE_CODES.filter(matches);
+        const othersFiltered = Array.from(availableCodes)
+          .filter((c) => !CORE_CODES.includes(c) && matches(c))
+          .sort((a, b) => {
+            const aKnown = Boolean(CURRENCY_CATALOG[a]);
+            const bKnown = Boolean(CURRENCY_CATALOG[b]);
+            if (aKnown !== bKnown) return aKnown ? -1 : 1;
+            return a.localeCompare(b);
+          });
+
+        el.pickerList.innerHTML = "";
+
+        const appendSection = (title, codes) => {
+          if (!codes.length) return;
+          const lbl = document.createElement("div");
+          lbl.className = "list-group-label";
+          lbl.textContent = title;
+          el.pickerList.appendChild(lbl);
+
+          codes.forEach((code) => {
+            const meta = getCurrencyMeta(code);
+            const rate = getRate(state.from, code);
+            const row = document.createElement("button");
+            row.type = "button";
+            row.className = "picker-row" + (code === currentSelected ? " active" : "");
+            row.innerHTML = `
+              <div class="picker-row-left">
+                <span class="flag-bubble" style="width:32px;height:32px;font-size:18px;">${meta.flag}</span>
+                <div>
+                  <div class="picker-code">${code}</div>
+                  <div class="picker-name">${meta.name}</div>
+                </div>
+              </div>
+              <span class="picker-rate">${rate !== null ? formatNumber(rate, 4) : "--"}</span>
+            `;
+            row.addEventListener("click", () => {
+              if (state.pickerTarget === "from") {
+                if (code === state.to) {
+                  state.to = state.from;
+                }
+                state.from = code;
+                closePicker();
+                loadRates(state.from, false);
+              } else {
+                if (code === state.from) {
+                  state.from = state.to;
+                  state.to = code;
+                  closePicker();
+                  loadRates(state.from, false);
+                } else {
+                  state.to = code;
+                  closePicker();
+                  updateCurrencyCards();
+                  recordHistory();
+                }
+              }
+            });
+            el.pickerList.appendChild(row);
+          });
+        };
+
+        appendSection("Principales", coreFiltered);
+        appendSection("Otras divisas del mundo", othersFiltered);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastPill.textContent = msg;
+        el.toastPill.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toastPill.classList.remove("show"), 2000);
+      }
+
+      // Event Listeners
+      el.fromInput.addEventListener("input", () => {
+        state.lastEdited = "from";
+        state.amount = parseNumericInput(el.fromInput.value);
+        updateCurrencyCards();
+        scheduleHistoryRecord();
+      });
+
+      el.toInput.addEventListener("input", () => {
+        state.lastEdited = "to";
+        updateCurrencyCards();
+        scheduleHistoryRecord();
+      });
+
+      el.swapBtn.addEventListener("click", () => {
+        el.swapBtn.classList.toggle("rotated");
+        const prevFrom = state.from;
+        state.from = state.to;
+        state.to = prevFrom;
+        state.lastEdited = "from";
+        updateCurrencyCards();
+        loadRates(state.from, false);
+        recordHistory();
+      });
+
+      el.clearBtn.addEventListener("click", () => {
+        state.amount = 0;
+        state.lastEdited = "from";
+        el.fromInput.value = "";
+        el.fromInput.focus();
+        updateCurrencyCards();
+      });
+
+      el.copyBtn.addEventListener("click", async () => {
+        const text = `${el.toInput.value} ${state.to}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Copiado: ${text}`);
+        } catch (_) {
+          el.toInput.select();
+          document.execCommand("copy");
+          showToast(`Copiado: ${text}`);
+        }
+      });
+
+      el.quickPills.addEventListener("click", (e) => {
+        const btn = e.target.closest(".quick-pill");
+        if (!btn) return;
+        const val = parseFloat(btn.dataset.amount);
+        state.amount = val;
+        state.lastEdited = "from";
+        el.fromInput.value = String(val);
+        updateCurrencyCards();
+        recordHistory();
+      });
+
+      el.refreshBtn.addEventListener("click", () => {
+        loadRates(state.from, true);
+        showToast("Actualizando tasas del día...");
+      });
+
+      el.themeBtn.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        localStorage.setItem("glass_theme", state.theme);
+      });
+
+      el.fromSelector.addEventListener("click", () => openPicker("from"));
+      el.toSelector.addEventListener("click", () => openPicker("to"));
+      el.sheetCloseBtn.addEventListener("click", closePicker);
+      el.pickerBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.pickerBackdrop) closePicker();
+      });
+      el.pickerSearch.addEventListener("input", () => renderPickerList(el.pickerSearch.value));
+
+      el.clearHistoryBtn.addEventListener("click", () => {
+        state.history = [];
+        localStorage.removeItem("glass_history");
+        renderHistory();
+      });
+
+      // Mantiene activo el latido (heartbeat) del servidor local de escritorio cuando se ejecuta en modo de navegador de respaldo
+      if (!window.AndroidBridge) {
+        setInterval(() => {
+          fetch("/api/ping").catch(() => {});
+        }, 5000);
+      }
+
+      // Initialize
+      el.fromInput.value = formatInputNumber(state.amount);
+      renderHistory();
+      updateCurrencyCards();
+      loadRates(state.from, false);
+    })();
+  </script>
+</body>
+</html>

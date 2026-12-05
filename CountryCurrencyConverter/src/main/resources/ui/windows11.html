@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor de Monedas — Windows 11</title>
+  <style>
+    :root {
+      /* Windows 11 26H2 Dark Mica & Fluent */
+      --mica-base: #202020;
+      --mica-alt: #1a1d24;
+      --layer-fill: rgba(255, 255, 255, 0.052);
+      --layer-fill-hover: rgba(255, 255, 255, 0.082);
+      --control-fill: rgba(255, 255, 255, 0.06);
+      --control-fill-hover: rgba(255, 255, 255, 0.095);
+      --control-fill-active: rgba(255, 255, 255, 0.04);
+      --card-stroke: rgba(255, 255, 255, 0.085);
+      --control-stroke: rgba(255, 255, 255, 0.11);
+      --control-bottom-stroke: rgba(255, 255, 255, 0.54);
+      --acrylic-bg: rgba(44, 44, 48, 0.84);
+      --subtle-fill: rgba(255, 255, 255, 0.055);
+
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.78);
+      --text-tertiary: rgba(255, 255, 255, 0.54);
+
+      --win-accent: #60cdff;
+      --win-accent-hover: #77d5ff;
+      --win-accent-text: #000000;
+      --win-accent-soft: rgba(96, 205, 255, 0.14);
+
+      --status-success: #6ccb5f;
+      --status-success-bg: rgba(108, 203, 95, 0.14);
+      --status-warn: #fce100;
+      --status-warn-bg: rgba(252, 225, 0, 0.14);
+      --status-err: #ff99a4;
+      --status-err-bg: rgba(255, 153, 164, 0.14);
+
+      --shadow-flyout: 0 12px 32px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.28);
+      --bloom-1: rgba(0, 120, 212, 0.16);
+      --bloom-2: rgba(96, 205, 255, 0.10);
+    }
+
+    html[data-theme="light"] {
+      /* Windows 11 26H2 Light Mica & Fluent */
+      --mica-base: #f3f3f3;
+      --mica-alt: #ebf1f7;
+      --layer-fill: rgba(255, 255, 255, 0.72);
+      --layer-fill-hover: rgba(255, 255, 255, 0.90);
+      --control-fill: rgba(255, 255, 255, 0.78);
+      --control-fill-hover: rgba(249, 249, 249, 0.95);
+      --control-fill-active: rgba(243, 243, 243, 0.65);
+      --card-stroke: rgba(0, 0, 0, 0.068);
+      --control-stroke: rgba(0, 0, 0, 0.09);
+      --control-bottom-stroke: rgba(0, 0, 0, 0.45);
+      --acrylic-bg: rgba(252, 252, 252, 0.86);
+      --subtle-fill: rgba(0, 0, 0, 0.042);
+
+      --text-primary: #1a1a1a;
+      --text-secondary: #5c5c5c;
+      --text-tertiary: #757575;
+
+      --win-accent: #005fb8;
+      --win-accent-hover: #1870c2;
+      --win-accent-text: #ffffff;
+      --win-accent-soft: rgba(0, 95, 184, 0.10);
+
+      --status-success: #0f7b0f;
+      --status-success-bg: rgba(15, 123, 15, 0.11);
+      --status-warn: #9d5d00;
+      --status-warn-bg: rgba(157, 93, 0, 0.11);
+      --status-err: #c42b1c;
+      --status-err-bg: rgba(196, 43, 28, 0.11);
+
+      --shadow-flyout: 0 10px 28px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
+      --bloom-1: rgba(0, 120, 212, 0.11);
+      --bloom-2: rgba(56, 189, 248, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Segoe UI Variable Text", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(650px 420px at 88% 8%, var(--bloom-1), transparent 65%),
+        radial-gradient(520px 380px at 14% 92%, var(--bloom-2), transparent 65%),
+        linear-gradient(180deg, var(--mica-alt) 0%, var(--mica-base) 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      user-select: none;
+      overflow: hidden;
+    }
+
+    /* Windows 11 NavigationView Shell */
+    .win-shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* Left Navigation Pane */
+    .nav-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 10px 14px 10px;
+      border-right: 1px solid var(--card-stroke);
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    html[data-theme="light"] .nav-pane {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 14px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #0078d4, #60cdff);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(0, 120, 212, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 400;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle-fill);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--subtle-fill);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Windows 11 Signature 3px Accent Pill Indicator */
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      bottom: 9px;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--win-accent);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--win-accent-soft);
+      color: var(--win-accent);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sync-card {
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: var(--layer-fill);
+      border: 1px solid var(--card-stroke);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sync-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .win-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-success);
+      flex-shrink: 0;
+    }
+    .win-dot.stale { background: var(--status-warn); }
+    .win-dot.error { background: var(--status-err); }
+
+    .sync-title {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-sub {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      line-height: 1.3;
+    }
+
+    .win-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--control-stroke);
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+      background: var(--control-fill);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .win-btn:hover {
+      background: var(--control-fill-hover);
+    }
+
+    .win-btn:active {
+      background: var(--control-fill-active);
+      transform: scale(0.985);
+    }
+
+    .win-btn.accent {
+      background: var(--win-accent);
+      color: var(--win-accent-text);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .win-btn.accent:hover {
+      background: var(--win-accent-hover);
+    }
+
+    .win-btn.spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Content Canvas */
+    .main-canvas {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 20px 26px 24px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .page-subtitle {
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      margin-top: 2px;
+    }
+
+    .command-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* View Panels */
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: winFadeIn 0.16s cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
+    @keyframes winFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fluent Card */
+    .fluent-card {
+      background: var(--layer-fill);
+      border: 1px solid var(--card-stroke);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    /* Converter Grid */
+    .converter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .field-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--layer-fill);
+      border: 1px solid var(--card-stroke);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Fluent ComboBox Trigger */
+    .combo-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--control-stroke);
+      background: var(--control-fill);
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+
+    .combo-btn:hover {
+      background: var(--control-fill-hover);
+    }
+
+    .combo-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .combo-flag {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .combo-code {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .combo-name {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fluent TextBox with Bottom Accent Line */
+    .win-textbox-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 12px 6px;
+      border-radius: 4px;
+      background: var(--control-fill);
+      border: 1px solid var(--control-stroke);
+      border-bottom: 2px solid var(--control-bottom-stroke);
+      transition: border-bottom-color 0.15s ease, background 0.15s ease;
+    }
+
+    .win-textbox-wrap:focus-within {
+      background: var(--mica-base);
+      border-bottom-color: var(--win-accent);
+    }
+
+    .win-symbol {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .win-textbox {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .field-sub {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .swap-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swap-win-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid var(--control-stroke);
+      background: var(--control-fill);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.2s cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+
+    .swap-win-btn:hover {
+      background: var(--control-fill-hover);
+      border-color: var(--win-accent);
+    }
+
+    .swap-win-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Quick Amounts + InfoBar */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preset-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: 4px;
+      border: 1px solid var(--control-stroke);
+      background: var(--control-fill);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      background: var(--control-fill-hover);
+      color: var(--text-primary);
+    }
+
+    .preset-btn.active {
+      background: var(--win-accent-soft);
+      border-color: var(--win-accent);
+      color: var(--win-accent);
+      font-weight: 600;
+    }
+
+    /* WinUI InfoBar */
+    .info-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 6px;
+      background: var(--layer-fill);
+      border: 1px solid var(--card-stroke);
+    }
+
+    .info-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .info-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--status-success-bg);
+      color: var(--status-success);
+    }
+
+    .info-badge.stale {
+      background: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+
+    .info-badge.error {
+      background: var(--status-err-bg);
+      color: var(--status-err);
+    }
+
+    /* Core Currencies Quick Grid */
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .section-caption {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .win-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--card-stroke);
+      background: var(--control-fill);
+      color: var(--text-primary);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .win-tile:hover {
+      background: var(--control-fill-hover);
+    }
+
+    .win-tile.selected {
+      border-color: var(--win-accent);
+      background: var(--win-accent-soft);
+    }
+
+    .win-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .win-tile-rate {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .win-tile-val {
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* All Rates Table View */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 4px;
+      background: var(--control-fill);
+      border: 1px solid var(--control-stroke);
+      border-bottom: 2px solid var(--control-bottom-stroke);
+    }
+
+    .search-box:focus-within {
+      border-bottom-color: var(--win-accent);
+      background: var(--mica-base);
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .rates-table-wrap {
+      border: 1px solid var(--card-stroke);
+      border-radius: 8px;
+      background: var(--layer-fill);
+      overflow: hidden;
+    }
+
+    .rates-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .rates-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      border-bottom: 1px solid var(--card-stroke);
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .rates-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--card-stroke);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rates-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rates-table tbody tr {
+      cursor: pointer;
+    }
+
+    .rates-table tbody tr:hover {
+      background: var(--subtle-fill);
+    }
+
+    /* History List */
+    .history-table {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--card-stroke);
+      background: var(--control-fill);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-row:hover {
+      background: var(--control-fill-hover);
+    }
+
+    /* Acrylic Modal Picker (WinUI ContentDialog) */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .dialog-backdrop.open {
+      display: flex;
+    }
+
+    .fluent-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: 76vh;
+      border-radius: 8px;
+      background: var(--acrylic-bg);
+      backdrop-filter: blur(36px) saturate(160%);
+      border: 1px solid var(--control-stroke);
+      box-shadow: var(--shadow-flyout);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: dialogPop 0.14s cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+
+    @keyframes dialogPop {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .dialog-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-right: 4px;
+    }
+
+    .group-header {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      padding: 8px 6px 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dialog-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px 8px 12px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .dialog-option:hover {
+      background: var(--subtle-fill);
+    }
+
+    .dialog-option.active {
+      background: var(--win-accent-soft);
+      font-weight: 600;
+    }
+
+    .dialog-option.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--win-accent);
+    }
+
+    /* Toast */
+    .win-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 90;
+      padding: 9px 14px;
+      border-radius: 6px;
+      background: var(--acrylic-bg);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--control-stroke);
+      box-shadow: var(--shadow-flyout);
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .win-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .win-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .nav-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--card-stroke);
+        padding: 10px 14px;
+      }
+      .nav-footer {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .converter-grid {
+        grid-template-columns: 1fr;
+      }
+      .tiles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="win-shell">
+    <!-- Windows 11 Left NavigationView -->
+    <aside class="nav-pane">
+      <div>
+        <div class="brand-block">
+          <div class="brand-icon">$</div>
+          <div>
+            <div class="brand-title">Conversor de Divisas</div>
+            <div class="brand-sub">Windows 11 • 26H2</div>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="converter" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+            </svg>
+            <span>Conversor</span>
+          </button>
+          <button class="nav-item" data-view="rates" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span>Tasas del día</span>
+            <span class="nav-badge" id="ratesCountBadge">--</span>
+          </button>
+          <button class="nav-item" data-view="history" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Historial</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="nav-footer">
+        <div class="sync-card">
+          <div class="sync-row">
+            <span class="win-dot" id="winDot"></span>
+            <span class="sync-title" id="syncTitle">Conectando...</span>
+          </div>
+          <div class="sync-sub" id="syncSub">ExchangeRate-API • Gson 2.12.1</div>
+          <button class="win-btn accent" id="sidebarRefreshBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span>Actualizar ahora</span>
+          </button>
+        </div>
+
+        <button class="win-btn" id="themeBtn" type="button">
+          <span id="themeLabel">Cambiar a tema claro</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Fluent Content Area -->
+    <main class="main-canvas">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title" id="pageTitle">Conversor de monedas</h1>
+          <div class="page-subtitle" id="pageSubtitle">Tipo de cambio actualizado al día mediante Gson</div>
+        </div>
+        <div class="command-bar">
+          <button class="win-btn" id="topRefreshBtn" type="button" title="Actualizar tasas">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span>Actualizar</span>
+          </button>
+          <button class="win-btn" id="copyBtn" type="button">Copiar resultado</button>
+          <button class="win-btn" id="clearBtn" type="button">Limpiar</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: CONVERTER -->
+      <section class="view-panel active" id="view-converter">
+        <div class="converter-grid">
+          <!-- Origin -->
+          <div class="field-card">
+            <div class="field-header">
+              <span>Moneda de origen</span>
+              <span id="fromIsoTag">USD</span>
+            </div>
+            <button class="combo-btn" id="fromSelector" type="button">
+              <span class="combo-left">
+                <span class="combo-flag" id="fromFlag">🇺🇸</span>
+                <span>
+                  <div class="combo-code" id="fromCode">USD</div>
+                  <div class="combo-name" id="fromName">Dólar estadounidense</div>
+                </span>
+              </span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="win-textbox-wrap">
+              <span class="win-symbol" id="fromSymbol">$</span>
+              <input id="fromInput" class="win-textbox" type="text" inputmode="decimal" value="100" placeholder="0" autocomplete="off" />
+            </div>
+            <div class="field-sub" id="fromFormatted">100.00 USD</div>
+          </div>
+
+          <!-- Swap -->
+          <div class="swap-col">
+            <button class="swap-win-btn" id="swapBtn" type="button" title="Intercambiar monedas">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Destination -->
+          <div class="field-card">
+            <div class="field-header">
+              <span>Moneda de destino</span>
+              <span id="toIsoTag">MXN</span>
+            </div>
+            <button class="combo-btn" id="toSelector" type="button">
+              <span class="combo-left">
+                <span class="combo-flag" id="toFlag">🇲🇽</span>
+                <span>
+                  <div class="combo-code" id="toCode">MXN</div>
+                  <div class="combo-name" id="toName">Peso mexicano</div>
+                </span>
+              </span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="win-textbox-wrap">
+              <span class="win-symbol" id="toSymbol">$</span>
+              <input id="toInput" class="win-textbox" type="text" inputmode="decimal" value="0" placeholder="0" autocomplete="off" />
+            </div>
+            <div class="field-sub" id="toFormatted">0.00 MXN</div>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="preset-group" id="quickPills">
+            <button class="preset-btn" data-amount="1" type="button">$1</button>
+            <button class="preset-btn" data-amount="10" type="button">$10</button>
+            <button class="preset-btn active" data-amount="100" type="button">$100</button>
+            <button class="preset-btn" data-amount="500" type="button">$500</button>
+            <button class="preset-btn" data-amount="1000" type="button">$1,000</button>
+            <button class="preset-btn" data-amount="5000" type="button">$5,000</button>
+          </div>
+        </div>
+
+        <div class="info-bar">
+          <div class="info-bar-left">
+            <strong id="ratePrimary">1 USD = -- MXN</strong>
+            <span style="color:var(--text-tertiary);">|</span>
+            <span id="rateInverse" style="color:var(--text-secondary);">1 MXN = -- USD</span>
+          </div>
+          <span class="info-badge" id="rateTag">En vivo</span>
+        </div>
+
+        <div class="fluent-card">
+          <div class="section-title-row">
+            <span class="section-heading">Divisas principales al día</span>
+            <span class="section-caption">Haz clic en una tarjeta para seleccionarla como destino</span>
+          </div>
+          <div class="tiles-grid" id="ratesGrid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ALL DAILY RATES TABLE -->
+      <section class="view-panel" id="view-rates">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="tableSearch" type="text" placeholder="Filtrar divisas (ej. USD, Euro, Peso, JPY)..." autocomplete="off" />
+        </div>
+        <div class="rates-table-wrap">
+          <table class="rates-table">
+            <thead>
+              <tr>
+                <th>Divisa</th>
+                <th>Nombre</th>
+                <th style="text-align:right;">Tasa (1 <span id="tableBaseSpan">USD</span>)</th>
+                <th style="text-align:right;">Equivalente</th>
+              </tr>
+            </thead>
+            <tbody id="ratesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HISTORY -->
+      <section class="view-panel" id="view-history">
+        <div class="fluent-card">
+          <div class="section-title-row">
+            <span class="section-heading">Conversiones recientes</span>
+            <button class="win-btn" id="clearHistoryBtn" type="button">Borrar historial</button>
+          </div>
+          <div class="history-table" id="historyList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fluent ContentDialog Currency Picker -->
+  <div class="dialog-backdrop" id="pickerBackdrop">
+    <div class="fluent-dialog">
+      <div class="dialog-header">
+        <h2 id="sheetTitle">Seleccionar divisa</h2>
+        <button class="win-btn" id="sheetCloseBtn" type="button">Cerrar</button>
+      </div>
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="pickerSearch" type="text" placeholder="Buscar código, moneda o país..." autocomplete="off" />
+      </div>
+      <div class="dialog-list" id="pickerList"></div>
+    </div>
+  </div>
+
+  <div class="win-toast" id="toastPill">Copiado</div>
+
+  <script>
+    (function () {
+      const CORE_CODES = ["USD", "EUR", "BRL", "COP", "ARS", "MXN"];
+
+      const CURRENCY_CATALOG = {
+        USD: { name: "Dólar estadounidense", symbol: "$", flag: "🇺🇸" },
+        EUR: { name: "Euro", symbol: "€", flag: "🇪🇺" },
+        BRL: { name: "Real brasileño", symbol: "R$", flag: "🇧🇷" },
+        COP: { name: "Peso colombiano", symbol: "$", flag: "🇨🇴" },
+        ARS: { name: "Peso argentino", symbol: "$", flag: "🇦🇷" },
+        MXN: { name: "Peso mexicano", symbol: "$", flag: "🇲🇽" },
+        GBP: { name: "Libra esterlina", symbol: "£", flag: "🇬🇧" },
+        CAD: { name: "Dólar canadiense", symbol: "C$", flag: "🇨🇦" },
+        JPY: { name: "Yen japonés", symbol: "¥", flag: "🇯🇵" },
+        CHF: { name: "Franco suizo", symbol: "Fr", flag: "🇨🇭" },
+        CNY: { name: "Yuan chino", symbol: "¥", flag: "🇨🇳" },
+        CLP: { name: "Peso chileno", symbol: "$", flag: "🇨🇱" },
+        PEN: { name: "Sol peruano", symbol: "S/", flag: "🇵🇪" },
+        UYU: { name: "Peso uruguayo", symbol: "$U", flag: "🇺🇾" },
+        PYG: { name: "Guaraní paraguayo", symbol: "₲", flag: "🇵🇾" },
+        BOB: { name: "Boliviano", symbol: "Bs", flag: "🇧🇴" },
+        CRC: { name: "Colón costarricense", symbol: "₡", flag: "🇨🇷" },
+        GTQ: { name: "Quetzal guatemalteco", symbol: "Q", flag: "🇬🇹" },
+        DOP: { name: "Peso dominicano", symbol: "RD$", flag: "🇩🇴" },
+        AUD: { name: "Dólar australiano", symbol: "A$", flag: "🇦🇺" },
+        NZD: { name: "Dólar neozelandés", symbol: "NZ$", flag: "🇳🇿" },
+        KRW: { name: "Won surcoreano", symbol: "₩", flag: "🇰🇷" },
+        INR: { name: "Rupia india", symbol: "₹", flag: "🇮🇳" },
+        SEK: { name: "Corona sueca", symbol: "kr", flag: "🇸🇪" },
+        NOK: { name: "Corona noruega", symbol: "kr", flag: "🇳🇴" },
+        DKK: { name: "Corona danesa", symbol: "kr", flag: "🇩🇰" },
+        PLN: { name: "Zloty polaco", symbol: "zł", flag: "🇵🇱" },
+        TRY: { name: "Lira turca", symbol: "₺", flag: "🇹🇷" },
+        RUB: { name: "Rublo ruso", symbol: "₽", flag: "🇷🇺" },
+        ZAR: { name: "Rand sudafricano", symbol: "R", flag: "🇿🇦" },
+        AED: { name: "Dírham EAU", symbol: "د.إ", flag: "🇦🇪" },
+        SAR: { name: "Riyal saudí", symbol: "﷼", flag: "🇸🇦" },
+        SGD: { name: "Dólar de Singapur", symbol: "S$", flag: "🇸🇬" },
+        HKD: { name: "Dólar de Hong Kong", symbol: "HK$", flag: "🇭🇰" },
+        TWD: { name: "Nuevo dólar taiwanés", symbol: "NT$", flag: "🇹🇼" },
+        THB: { name: "Baht tailandés", symbol: "฿", flag: "🇹🇭" },
+        ILS: { name: "Nuevo séquel israelí", symbol: "₪", flag: "🇮🇱" }
+      };
+
+      const state = {
+        from: localStorage.getItem("win_from") || "USD",
+        to: localStorage.getItem("win_to") || "MXN",
+        amount: parseFloat(localStorage.getItem("win_amount") || "100") || 100,
+        lastEdited: "from",
+        rates: {},
+        baseCode: "USD",
+        pickerTarget: "from",
+        history: JSON.parse(localStorage.getItem("win_history") || "[]"),
+        theme: localStorage.getItem("win_theme") || "dark"
+      };
+
+      const el = {
+        winDot: document.getElementById("winDot"),
+        syncTitle: document.getElementById("syncTitle"),
+        syncSub: document.getElementById("syncSub"),
+        ratesCountBadge: document.getElementById("ratesCountBadge"),
+        sidebarRefreshBtn: document.getElementById("sidebarRefreshBtn"),
+        topRefreshBtn: document.getElementById("topRefreshBtn"),
+        themeBtn: document.getElementById("themeBtn"),
+        themeLabel: document.getElementById("themeLabel"),
+        pageTitle: document.getElementById("pageTitle"),
+        pageSubtitle: document.getElementById("pageSubtitle"),
+        fromIsoTag: document.getElementById("fromIsoTag"),
+        toIsoTag: document.getElementById("toIsoTag"),
+        fromSelector: document.getElementById("fromSelector"),
+        toSelector: document.getElementById("toSelector"),
+        fromFlag: document.getElementById("fromFlag"),
+        fromCode: document.getElementById("fromCode"),
+        fromName: document.getElementById("fromName"),
+        fromSymbol: document.getElementById("fromSymbol"),
+        fromInput: document.getElementById("fromInput"),
+        fromFormatted: document.getElementById("fromFormatted"),
+        toFlag: document.getElementById("toFlag"),
+        toCode: document.getElementById("toCode"),
+        toName: document.getElementById("toName"),
+        toSymbol: document.getElementById("toSymbol"),
+        toInput: document.getElementById("toInput"),
+        toFormatted: document.getElementById("toFormatted"),
+        swapBtn: document.getElementById("swapBtn"),
+        copyBtn: document.getElementById("copyBtn"),
+        clearBtn: document.getElementById("clearBtn"),
+        quickPills: document.getElementById("quickPills"),
+        ratePrimary: document.getElementById("ratePrimary"),
+        rateInverse: document.getElementById("rateInverse"),
+        rateTag: document.getElementById("rateTag"),
+        ratesGrid: document.getElementById("ratesGrid"),
+        tableSearch: document.getElementById("tableSearch"),
+        tableBaseSpan: document.getElementById("tableBaseSpan"),
+        ratesTableBody: document.getElementById("ratesTableBody"),
+        historyList: document.getElementById("historyList"),
+        clearHistoryBtn: document.getElementById("clearHistoryBtn"),
+        pickerBackdrop: document.getElementById("pickerBackdrop"),
+        sheetTitle: document.getElementById("sheetTitle"),
+        sheetCloseBtn: document.getElementById("sheetCloseBtn"),
+        pickerSearch: document.getElementById("pickerSearch"),
+        pickerList: document.getElementById("pickerList"),
+        toastPill: document.getElementById("toastPill")
+      };
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("win_theme", theme);
+        el.themeLabel.textContent = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+      }
+      applyTheme(state.theme);
+
+      function switchView(viewId) {
+        document.querySelectorAll(".nav-item").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === viewId);
+        });
+        document.querySelectorAll(".view-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "view-" + viewId);
+        });
+        const titles = {
+          converter: ["Conversor de monedas", "Tipo de cambio actualizado al día mediante Gson"],
+          rates: ["Tasas del día", `Todas las divisas disponibles respecto a ${state.from}`],
+          history: ["Historial de conversiones", "Haz clic en una conversión para restaurarla"]
+        };
+        const [t, s] = titles[viewId] || titles.converter;
+        el.pageTitle.textContent = t;
+        el.pageSubtitle.textContent = s;
+        if (viewId === "rates") renderRatesTable();
+        if (viewId === "history") renderHistory();
+      }
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      function getMeta(code) {
+        return CURRENCY_CATALOG[code] || { name: `Divisa ${code}`, symbol: code, flag: "🌐" };
+      }
+
+      function formatNumber(num, maxDecimals = 4) {
+        if (!Number.isFinite(num)) return "0";
+        const abs = Math.abs(num);
+        const decimals = abs >= 1000 ? 2 : abs >= 1 ? Math.min(4, maxDecimals) : 6;
+        return new Intl.NumberFormat("es-MX", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: decimals
+        }).format(num);
+      }
+
+      function formatInputNumber(num) {
+        if (!Number.isFinite(num)) return "0";
+        return String(Math.round(num * 10000) / 10000);
+      }
+
+      function parseNumericInput(raw) {
+        const cleaned = String(raw || "").replace(/,/g, ".").replace(/[^0-9.]/g, "");
+        const parts = cleaned.split(".");
+        const normalized = parts.length > 2 ? parts[0] + "." + parts.slice(1).join("") : cleaned;
+        const val = parseFloat(normalized);
+        return Number.isFinite(val) ? val : 0;
+      }
+
+      function getRate(fromCode, toCode) {
+        if (fromCode === toCode) return 1;
+        const rates = state.rates || {};
+        if (state.baseCode === fromCode && rates[toCode]) return rates[toCode];
+        const fr = fromCode === state.baseCode ? 1 : rates[fromCode];
+        const tr = toCode === state.baseCode ? 1 : rates[toCode];
+        return fr && tr ? tr / fr : null;
+      }
+
+      function updateUI() {
+        const fm = getMeta(state.from);
+        const tm = getMeta(state.to);
+
+        el.fromFlag.textContent = fm.flag;
+        el.fromCode.textContent = state.from;
+        el.fromIsoTag.textContent = state.from;
+        el.fromName.textContent = fm.name;
+        el.fromSymbol.textContent = fm.symbol;
+
+        el.toFlag.textContent = tm.flag;
+        el.toCode.textContent = state.to;
+        el.toIsoTag.textContent = state.to;
+        el.toName.textContent = tm.name;
+        el.toSymbol.textContent = tm.symbol;
+
+        const rate = getRate(state.from, state.to);
+        if (rate !== null) {
+          const inv = rate > 0 ? 1 / rate : 0;
+          el.ratePrimary.textContent = `1 ${state.from} = ${formatNumber(rate, 4)} ${state.to}`;
+          el.rateInverse.textContent = `1 ${state.to} = ${formatNumber(inv, 4)} ${state.from}`;
+
+          if (state.lastEdited === "from") {
+            const converted = state.amount * rate;
+            if (document.activeElement !== el.toInput) {
+              el.toInput.value = formatInputNumber(converted);
+            }
+            el.fromFormatted.textContent = `${formatNumber(state.amount, 2)} ${state.from}`;
+            el.toFormatted.textContent = `${formatNumber(converted, 2)} ${state.to}`;
+          } else {
+            const toVal = parseNumericInput(el.toInput.value);
+            const convertedFrom = rate > 0 ? toVal / rate : 0;
+            state.amount = convertedFrom;
+            if (document.activeElement !== el.fromInput) {
+              el.fromInput.value = formatInputNumber(convertedFrom);
+            }
+            el.fromFormatted.textContent = `${formatNumber(convertedFrom, 2)} ${state.from}`;
+            el.toFormatted.textContent = `${formatNumber(toVal, 2)} ${state.to}`;
+          }
+        } else {
+          el.ratePrimary.textContent = `1 ${state.from} = -- ${state.to}`;
+          el.rateInverse.textContent = `1 ${state.to} = -- ${state.from}`;
+        }
+
+        document.querySelectorAll(".preset-btn").forEach((b) => {
+          b.classList.toggle("active", Math.abs(parseFloat(b.dataset.amount) - state.amount) < 0.0001);
+        });
+
+        renderTiles();
+        renderRatesTable();
+        localStorage.setItem("win_from", state.from);
+        localStorage.setItem("win_to", state.to);
+        localStorage.setItem("win_amount", String(state.amount));
+      }
+
+      function renderTiles() {
+        const list = [...CORE_CODES];
+        ["GBP", "CAD", "JPY", "CHF"].forEach((c) => {
+          if (!list.includes(c) && state.rates[c]) list.push(c);
+        });
+        const visible = list.filter((c) => c !== state.from).slice(0, 6);
+        el.ratesGrid.innerHTML = "";
+
+        visible.forEach((code) => {
+          const meta = getMeta(code);
+          const rate = getRate(state.from, code);
+          const val = rate !== null ? state.amount * rate : 0;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "win-tile" + (code === state.to ? " selected" : "");
+          btn.innerHTML = `
+            <div class="win-tile-top">
+              <span>${meta.flag} ${code}</span>
+              <span class="win-tile-rate">${rate !== null ? "×" + formatNumber(rate, 4) : "--"}</span>
+            </div>
+            <div class="win-tile-val">${meta.symbol} ${rate !== null ? formatNumber(val, 2) : "--"}</div>
+          `;
+          btn.addEventListener("click", () => {
+            state.to = code;
+            state.lastEdited = "from";
+            updateUI();
+            recordHistory();
+          });
+          el.ratesGrid.appendChild(btn);
+        });
+      }
+
+      function renderRatesTable() {
+        el.tableBaseSpan.textContent = state.from;
+        const q = (el.tableSearch.value || "").trim().toLowerCase();
+        const codes = Object.keys(state.rates || {});
+        codes.sort((a, b) => {
+          const ai = CORE_CODES.indexOf(a);
+          const bi = CORE_CODES.indexOf(b);
+          if (ai !== -1 && bi !== -1) return ai - bi;
+          if (ai !== -1) return -1;
+          if (bi !== -1) return 1;
+          return a.localeCompare(b);
+        });
+
+        el.ratesTableBody.innerHTML = "";
+        codes.forEach((code) => {
+          if (code === state.from) return;
+          const meta = getMeta(code);
+          if (q && !code.toLowerCase().includes(q) && !meta.name.toLowerCase().includes(q)) return;
+          const rate = getRate(state.from, code);
+          const eq = rate !== null ? state.amount * rate : 0;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${meta.flag} ${code}</strong></td>
+            <td style="color:var(--text-secondary);">${meta.name}</td>
+            <td style="text-align:right;">${rate !== null ? formatNumber(rate, 4) : "--"}</td>
+            <td style="text-align:right;"><strong>${meta.symbol} ${rate !== null ? formatNumber(eq, 2) : "--"}</strong></td>
+          `;
+          tr.addEventListener("click", () => {
+            state.to = code;
+            state.lastEdited = "from";
+            updateUI();
+            recordHistory();
+            switchView("converter");
+          });
+          el.ratesTableBody.appendChild(tr);
+        });
+      }
+
+      function renderHistory() {
+        el.historyList.innerHTML = "";
+        if (!state.history.length) {
+          const empty = document.createElement("div");
+          empty.style.cssText = "padding:18px;text-align:center;color:var(--text-tertiary);font-size:13px;";
+          empty.textContent = "Aún no hay conversiones registradas en esta sesión.";
+          el.historyList.appendChild(empty);
+          return;
+        }
+        state.history.forEach((item) => {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "history-row";
+          row.innerHTML = `
+            <span><strong>${formatNumber(item.amount, 2)} ${item.from}</strong> → ${formatNumber(item.result, 2)} ${item.to}</span>
+            <span style="color:var(--text-tertiary);font-size:11.5px;">${item.time}</span>
+          `;
+          row.addEventListener("click", () => {
+            state.from = item.from;
+            state.to = item.to;
+            state.amount = item.amount;
+            state.lastEdited = "from";
+            el.fromInput.value = formatInputNumber(item.amount);
+            switchView("converter");
+            loadRates(state.from, false);
+          });
+          el.historyList.appendChild(row);
+        });
+      }
+
+      let historyTimer = null;
+      function scheduleHistory() {
+        clearTimeout(historyTimer);
+        historyTimer = setTimeout(recordHistory, 900);
+      }
+
+      function recordHistory() {
+        const rate = getRate(state.from, state.to);
+        if (rate === null || state.amount <= 0) return;
+        const result = state.amount * rate;
+        const nowLabel = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+        const top = state.history[0];
+        if (top && top.from === state.from && top.to === state.to && Math.abs(top.amount - state.amount) < 0.001) return;
+        state.history.unshift({ from: state.from, to: state.to, amount: state.amount, result, time: nowLabel });
+        state.history = state.history.slice(0, 12);
+        localStorage.setItem("win_history", JSON.stringify(state.history));
+        renderHistory();
+      }
+
+      function updateStatus(payload) {
+        el.winDot.classList.remove("stale", "error");
+        el.rateTag.classList.remove("stale", "error");
+        if (!payload || payload.source === "error" || !payload.conversion_rates) {
+          el.winDot.classList.add("error");
+          el.rateTag.classList.add("error");
+          el.syncTitle.textContent = "Sin conexión";
+          el.syncSub.textContent = (payload && payload.error) || "Reintenta actualizar";
+          el.rateTag.textContent = "Sin señal";
+          return;
+        }
+        const total = Object.keys(payload.conversion_rates).length;
+        el.ratesCountBadge.textContent = String(total);
+        const dt = payload.fetched_at_ms ? new Date(payload.fetched_at_ms) : new Date();
+        const tStr = dt.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+        if (payload.stale || payload.source === "cache") {
+          el.winDot.classList.add("stale");
+          el.rateTag.classList.add("stale");
+          el.syncTitle.textContent = "Caché local";
+          el.syncSub.textContent = `Guardado a las ${tStr}`;
+          el.rateTag.textContent = "Modo caché";
+        } else {
+          el.syncTitle.textContent = "Tasas al día";
+          el.syncSub.textContent = `Sincronizado ${tStr} • Base ${payload.base_code || state.from}`;
+          el.rateTag.textContent = payload.source === "fallback" ? "En vivo (Respaldo)" : "En vivo";
+        }
+      }
+
+      async function loadRates(base, force) {
+        el.sidebarRefreshBtn.classList.add("spinning");
+        el.topRefreshBtn.classList.add("spinning");
+        try {
+          const res = await fetch(`/api/rates?base=${encodeURIComponent(base)}&force=${force ? "1" : "0"}`, { cache: "no-store" });
+          const payload = await res.json();
+          if (payload && payload.conversion_rates && Object.keys(payload.conversion_rates).length > 0) {
+            state.rates = payload.conversion_rates;
+            state.baseCode = payload.base_code || base;
+            updateStatus(payload);
+            updateUI();
+          } else {
+            updateStatus(payload);
+          }
+        } catch (err) {
+          updateStatus({ source: "error", error: err.message });
+          showToast("No se pudieron actualizar las tasas");
+        } finally {
+          el.sidebarRefreshBtn.classList.remove("spinning");
+          el.topRefreshBtn.classList.remove("spinning");
+        }
+      }
+
+      function openPicker(target) {
+        state.pickerTarget = target;
+        el.sheetTitle.textContent = target === "from" ? "Seleccionar moneda de origen" : "Seleccionar moneda de destino";
+        el.pickerSearch.value = "";
+        renderPickerList("");
+        el.pickerBackdrop.classList.add("open");
+        setTimeout(() => el.pickerSearch.focus(), 60);
+      }
+
+      function closePicker() {
+        el.pickerBackdrop.classList.remove("open");
+      }
+
+      function renderPickerList(query) {
+        const q = (query || "").trim().toLowerCase();
+        const available = new Set([...CORE_CODES, ...Object.keys(CURRENCY_CATALOG), ...Object.keys(state.rates || {})]);
+        const current = state.pickerTarget === "from" ? state.from : state.to;
+        const match = (c) => !q || c.toLowerCase().includes(q) || getMeta(c).name.toLowerCase().includes(q);
+
+        const core = CORE_CODES.filter(match);
+        const others = Array.from(available)
+          .filter((c) => !CORE_CODES.includes(c) && match(c))
+          .sort((a, b) => {
+            const ak = Boolean(CURRENCY_CATALOG[a]);
+            const bk = Boolean(CURRENCY_CATALOG[b]);
+            if (ak !== bk) return ak ? -1 : 1;
+            return a.localeCompare(b);
+          });
+
+        el.pickerList.innerHTML = "";
+        const addGroup = (label, codes) => {
+          if (!codes.length) return;
+          const h = document.createElement("div");
+          h.className = "group-header";
+          h.textContent = label;
+          el.pickerList.appendChild(h);
+          codes.forEach((code) => {
+            const meta = getMeta(code);
+            const rate = getRate(state.from, code);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "dialog-option" + (code === current ? " active" : "");
+            btn.innerHTML = `
+              <span class="combo-left">
+                <span class="combo-flag">${meta.flag}</span>
+                <span>
+                  <div class="combo-code">${code}</div>
+                  <div class="combo-name">${meta.name}</div>
+                </span>
+              </span>
+              <span style="font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">${rate !== null ? formatNumber(rate, 4) : "--"}</span>
+            `;
+            btn.addEventListener("click", () => {
+              if (state.pickerTarget === "from") {
+                if (code === state.to) state.to = state.from;
+                state.from = code;
+                closePicker();
+                loadRates(state.from, false);
+              } else {
+                if (code === state.from) {
+                  state.from = state.to;
+                  state.to = code;
+                  closePicker();
+                  loadRates(state.from, false);
+                } else {
+                  state.to = code;
+                  closePicker();
+                  updateUI();
+                  recordHistory();
+                }
+              }
+            });
+            el.pickerList.appendChild(btn);
+          });
+        };
+        addGroup("Principales", core);
+        addGroup("Todas las divisas", others);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastPill.textContent = msg;
+        el.toastPill.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toastPill.classList.remove("show"), 2000);
+      }
+
+      // Events
+      el.fromInput.addEventListener("input", () => {
+        state.lastEdited = "from";
+        state.amount = parseNumericInput(el.fromInput.value);
+        updateUI();
+        scheduleHistory();
+      });
+
+      el.toInput.addEventListener("input", () => {
+        state.lastEdited = "to";
+        updateUI();
+        scheduleHistory();
+      });
+
+      el.swapBtn.addEventListener("click", () => {
+        const tmp = state.from;
+        state.from = state.to;
+        state.to = tmp;
+        state.lastEdited = "from";
+        updateUI();
+        loadRates(state.from, false);
+        recordHistory();
+      });
+
+      el.clearBtn.addEventListener("click", () => {
+        state.amount = 0;
+        state.lastEdited = "from";
+        el.fromInput.value = "";
+        el.fromInput.focus();
+        updateUI();
+      });
+
+      el.copyBtn.addEventListener("click", async () => {
+        const text = `${el.toInput.value} ${state.to}`;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          el.toInput.select();
+          document.execCommand("copy");
+        }
+        showToast(`Copiado: ${text}`);
+      });
+
+      el.quickPills.addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        state.amount = parseFloat(btn.dataset.amount);
+        state.lastEdited = "from";
+        el.fromInput.value = String(state.amount);
+        updateUI();
+        recordHistory();
+      });
+
+      [el.sidebarRefreshBtn, el.topRefreshBtn].forEach((b) => {
+        b.addEventListener("click", () => {
+          loadRates(state.from, true);
+          showToast("Actualizando tasas del día...");
+        });
+      });
+
+      el.themeBtn.addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+
+      el.fromSelector.addEventListener("click", () => openPicker("from"));
+      el.toSelector.addEventListener("click", () => openPicker("to"));
+      el.sheetCloseBtn.addEventListener("click", closePicker);
+      el.pickerBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.pickerBackdrop) closePicker();
+      });
+      el.pickerSearch.addEventListener("input", () => renderPickerList(el.pickerSearch.value));
+      el.tableSearch.addEventListener("input", renderRatesTable);
+      el.clearHistoryBtn.addEventListener("click", () => {
+        state.history = [];
+        localStorage.removeItem("win_history");
+        renderHistory();
+      });
+
+      setInterval(() => fetch("/api/ping").catch(() => {}), 5000);
+
+      el.fromInput.value = formatInputNumber(state.amount);
+      updateUI();
+      renderHistory();
+      loadRates(state.from, false);
+    })();
+  </script>
+</body>
+</html>
