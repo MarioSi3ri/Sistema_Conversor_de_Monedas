@@ -88,9 +88,9 @@ Sistema_Conversor_de_Monedas/
 │   ├── src/main/org/si3ri/convert/
 │   │   ├── BackendCurrencyConverter.java   # Aplicación interactiva de terminal
 │   │   ├── exception/                      # Excepciones de consulta
-│   │   ├── model/                           # Modelos de monedas y tasas
-│   │   ├── service/                         # Consultas y servicios de cambio
-│   │   └── ui/                              # Aplicación de escritorio
+│   │   ├── model/                          # Modelos de monedas y tasas
+│   │   ├── service/                        # Consultas y servicios de cambio
+│   │   └── ui/                             # Aplicación de escritorio
 │   ├── src/main/resources/ui/              # Interfaces gráficas de escritorio
 │   └── src/main/test/                      # Pruebas existentes
 ├── android-app/
@@ -114,9 +114,15 @@ Sistema_Conversor_de_Monedas/
 
 El repositorio incluye pruebas iniciales en `CountryCurrencyConverter/src/main/test/org/si3ri/convert/BackendCurrencyConverterTests.java`. No se incluye una configuración de Maven o Gradle ni un framework de pruebas automatizadas.
 
-## 👨‍💻 Autor y licencia
+## 📄 Licencia
 
-Desarrollado por **Mario Si3ri**. Se distribuye bajo la **Licencia MIT**; consulta [LICENSE](LICENSE) para conocer sus términos.
+El código de este proyecto se distribuye bajo la **Licencia MIT**. Consulta el archivo [LICENSE](LICENSE) para conocer las condiciones completas de uso, modificación y distribución.
+
+## 👤 Autor
+
+**Mario Sierra Neri**
+
+- GitHub: [@MarioSi3ri](https://github.com/MarioSi3ri)
 
 ---
 
