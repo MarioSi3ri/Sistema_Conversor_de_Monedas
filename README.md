@@ -29,6 +29,24 @@ La versión publicada más reciente es **v2026.1.0**. Los archivos ejecutables y
 - **Android:** Android 7.0 (API 24) o superior. Al instalar el APK, Android puede solicitar permiso para instalar aplicaciones desde esa fuente.
 - Se requiere conexión a Internet para consultar las tasas actuales. La aplicación gráfica conserva tasas en caché como respaldo si no puede conectarse a los servicios de cambio.
 
+## 📸 Capturas ilustrativas de las aplicaciones
+
+### Windows 11
+<p align="center">
+  <img width="956" height="506" alt="conversor" src="https://github.com/user-attachments/assets/075a2d2e-6cf0-4754-9909-0fcc154fdc4e" />
+</p>
+<p align="center">
+  <em>Imagen ilustrativa del programa de Conversión de monedas para Windows 11.</em>
+</p>
+
+### Android +7
+<p align="center">
+  <img width="350" alt="5010" src="https://github.com/user-attachments/assets/a085ccb0-7908-4d73-9c93-334ac4e4540e" />
+</p>
+<p align="center">
+  <em>Imagen ilustrativa del programa de Conversión de monedas para Android.</em>
+</p>
+
 ## 🖥️ Ejecutar la versión de terminal
 
 La aplicación de consola sigue disponible en el código fuente. Necesitas **JDK 17 o superior** y una conexión a Internet. El repositorio incluye Gson en `CountryCurrencyConverter/lib`, así que no hace falta descargar esa dependencia por separado.
